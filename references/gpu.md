@@ -43,4 +43,4 @@ DMON=$!
 kill $DMON
 ```
 
-`sm` and `mem` percentages every 5 s. Enough to show a GPU mostly idle across a long run; too coarse for a run of seconds. The Slurm profile series also records `GPUUtilization` (`references/whole-job.md`).
+`sm` and `mem` percentages every 5 s. Enough to show a GPU mostly idle across a long run. A run shorter than one interval leaves the file empty. The Slurm profile series also records `GPUUtilization` (`references/whole-job.md`).
