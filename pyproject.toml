@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nesi-profiling-skill"
+version = "0.1.0"
+description = "Agent skill for profiling applications on NeSI's Mahuika HPC cluster and recommending changes with evidence."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Chris Scott" },
+]
+keywords = ["agent-skill", "nesi", "reannz", "mahuika", "hpc", "profiling"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Repository = "https://github.com/drai-inn/nesi-profiling-skill"
+Issues = "https://github.com/drai-inn/nesi-profiling-skill/issues"
+
+# Discovered by rse-agent through the `rse_agent.skills.nesi` entry-point group;
+# the factory returns this package's directory for a `SkillsCapability`.
+[project.entry-points."rse_agent.skills.nesi"]
+nesi-profiling = "nesi_profiling_skill:skill_dir"
+
+[dependency-groups]
+test = ["pydantic-ai-skills>=1.4.0,<2", "pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nesi_profiling_skill"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"SKILL.md" = "nesi_profiling_skill/SKILL.md"
+"references" = "nesi_profiling_skill/references"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "tests/",
+    "SKILL.md",
+    "references/",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE",
+    "pyproject.toml",
+]
